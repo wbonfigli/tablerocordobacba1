@@ -2697,6 +2697,7 @@ const CONTENIDO = {
           { titulo: "Navegar entre los 6 Cuadros", texto: "Pestañas arriba de la pantalla. Cada una carga sus datos recién la primera vez que se abre (\"carga diferida\"), no todas de una — por eso la primera vez que entrás a una pestaña puede tardar unos segundos (el Cuadro 6 en particular combina las otras 5, así que es la más pesada)." },
 
           { titulo: "Cuadro 1 — filtros disponibles", texto: "Arriba de todo: filtro de año (Ctrl+click para elegir varios a la vez) y filtro de mes, más un selector de <b>modo de precio</b>: \"Actual\" (revalorizado a hoy — sirve para comparar meses entre sí sin ruido de inflación) o \"Real\" (el precio vigente en la fecha exacta de cada despacho — sirve para saber cuánto facturó ese mes con la plata de ese momento)." },
+          { titulo: "De dónde sale el costo unitario de cada modelo", texto: "De la planilla <b>Lista de Precios cubas</b> (Hoja2, una columna por fecha; herrajes en la pestaña Herrajes), que se carga desde <b>Producto</b>. Recalcular en Producto <b>no alcanza</b>: después hay que \"Cargar precios en la planilla\" (Cubas y Herrajes). El paso a paso está en Producto › \"📋 Procedimiento completo: actualizar costos y precios de lista\". Un modelo con \"(referencia)\" no está en la lista y usa el precio cargado a mano como especial: se corrige cargando la lista con \"Agregar los que faltan\"." },
           { titulo: "Cuadro 1 — qué muestra", texto: "4 KPIs arriba (Cantidad Total, Costo Total, Reparaciones, Fecha de la Lista de Precios usada + modo elegido), después una <b>tabla mensual</b> y una <b>tabla comparativa anual</b>. En ambas, click en el número de Cantidad o de Reparaciones de una fila abre un drill-down con el detalle por modelo de ese período — no hace falta ir a otro lado a buscarlo." },
           { titulo: "Cuadro 1 — resolver discrepancias de precio", texto: "Acordeón aparte, ordenado de más reciente a más viejo, con los modelos que aparecieron despachados pero no tienen precio cargado en la lista. Tres botones por modelo: 💲 cargar el precio real, ✏️ corregir el modelo si está mal tipeado en Cubas, o ⭐ marcarlo como \"especial\" (con precio de referencia opcional) si es un caso que no tiene lista de precios estándar — nunca se completa solo, siempre hay que decidir una de las tres." },
           { titulo: "Cuadro 1 — PDF liviano", texto: "Botón \"📄 Generar PDF\" propio de esta pestaña: solo la tabla mensual básica (Mes, Cantidad, Costo, Reparaciones, Estado), respetando el filtro de año/mes que tengas puesto en pantalla en ese momento. No es el informe completo — para eso está el del Cuadro 6." },
@@ -3865,6 +3866,13 @@ const CONTENIDO = {
                    `la cotización no es de hoy, aparece un aviso para actualizarla.`
           },
           {
+            titulo: "Después de cambiar la cotización o los precios: seguir en Producto",
+            texto: `Cambiar acá el dólar o los precios <b>no cambia solo</b> el costo de los productos ni la lista de ` +
+                   `precios que usa Análisis de Costo. Hay que seguir en Producto con el "📋 Procedimiento completo: ` +
+                   `actualizar costos y precios de lista" (recalcular, cargar la lista de Cubas y de Herrajes y publicar ` +
+                   `el hierro). En Producto, arriba, se ve con qué dólar está calculando.`
+          },
+          {
             titulo: "Aumento de lista de un proveedor",
             texto: `En la fila del proveedor tocá "Cambio al proveedor…", elegí "Aumento o ` +
                    `rebaja de lista", escribí el porcentaje (3 para +3%, -5 para una rebaja) y ` +
@@ -4662,6 +4670,37 @@ const CONTENIDO = {
                    `programado.`
           },
           {
+            titulo: "📋 Procedimiento completo: actualizar costos y precios de lista (cambio de dólar o de precios de insumos)",
+            texto: `Hacerlo <b>en este orden</b>, cada vez que cambia el dólar, entra un aumento de un proveedor o se ` +
+                   `corrigen precios de insumos. Si se saltea un paso, Análisis de Costo sigue mostrando los precios viejos.<br>` +
+                   `<b>1) Precios de Insumos</b> (botón del Tablero): "💲 Cotización del dólar", controlar el valor, "Simular recálculo" y <b>Confirmar y recalcular</b>; ` +
+                   `si hay aumentos de proveedores, aplicarlos también. Así quedan al día los precios en pesos de InsumosCod.<br>` +
+                   `<b>2) Producto › arriba, al lado del usuario</b>: tiene que decir <b>"US$ 1 = $"</b> con la cotización que ` +
+                   `aplicaste. Si dice otra o aparece en amarillo "la cotización vigente es…", tocá <b>↻ Releer precios</b>.<br>` +
+                   `<b>3) Gastos Generales</b> (pestaña Costos): revisar que Cubas y Herrajes tengan el % vigente (hoy 16 % ` +
+                   `Cubas y 25 % Herrajes). El precio de lista = costo × (1 + %).<br>` +
+                   `<b>4) Recalcular costos</b> (pestaña "Recalcular costos e informes"): valor del minuto, límite de ` +
+                   `variación y <b>Simular</b>. Revisar los modelos que más cambian y los "a revisar"; tildar la confirmación ` +
+                   `y <b>Aplicar recálculo</b>. Esto actualiza el costo en Código (Costo Villa María) y el precio de los ` +
+                   `fabricados en InsumosCod. <b>Todavía no cambia la lista de precios.</b><br>` +
+                   `<b>5) Cargar la lista de Cubas</b> (recuadro "Planilla \"Lista de Precios\" (Cubas o Herrajes)"): elegir <b>Cubas</b> y ` +
+                   `el <b>Aletado</b> (externo o interno), <b>Controlar</b>, revisar variaciones, faltantes y sin precio, ` +
+                   `dejar tildado <b>"Agregar al final los … modelo(s) que faltan"</b> (los modelos que no estaban, como las subestaciones, ` +
+                   `pasan a tener precio de lista y Análisis de Costo deja de usar el precio "de referencia"), tildar la ` +
+                   `confirmación y <b>Cargar precios en la planilla</b>. Se crea una columna nueva con la fecha.<br>` +
+                   `<b>6) Cargar la lista de Herrajes</b>: lo mismo eligiendo <b>Herrajes</b> (pestaña Herrajes de la ` +
+                   `misma planilla; los inactivos no reciben precio).<br>` +
+                   `<b>7) Hierro y lista de herrajes para Análisis / Despachos</b> (recuadro "Hierro por modelo"): ` +
+                   `<b>Revisar</b> y <b>Publicar para Análisis de Costo</b> (actualiza el hierro de cada modelo y la ` +
+                   `hoja Lista_Precios_Herrajes que usan Despachos).<br>` +
+                   `<b>8) Controlar en Análisis de Costo</b>: Cuadro 1 en modo <b>"Actual"</b> toma la última columna de la ` +
+                   `lista (los precios nuevos); en modo <b>"Real"</b> cada mes queda con el precio vigente en la fecha del ` +
+                   `despacho (por eso un mes viejo no cambia, y está bien). Los datos se guardan 5 minutos: si no ves el ` +
+                   `cambio, esperá y volvé a abrir.<br>` +
+                   `No se puede cargar dos veces la lista con la misma fecha: si hay que corregir algo el mismo día, ` +
+                   `elegí otra fecha o borrá la columna a mano en la planilla.`
+          },
+          {
             titulo: "Recalcular todos los costos",
             texto: `Pestaña "Recalcular costos e informes": elegí el valor del minuto ` +
                    `(actual, el de RRHH u otro) y el límite de variación (30 % por defecto), ` +
@@ -4717,7 +4756,8 @@ const CONTENIDO = {
                    `(en rojo si es de 30 % o más). Si está bien, elegí la fecha de la columna, dejá tildado ` +
                    `"Agregar los que faltan" si querés sumarlos, tildá la confirmación y tocá <b>Cargar precios en ` +
                    `la planilla</b> (hace falta costos nivel edición). Antes de cargar conviene recalcular los ` +
-                   `costos y revisar los Gastos Generales, porque el precio sale del costo registrado.`
+                   `costos y revisar los Gastos Generales, porque el precio sale del costo registrado. Para los ` +
+                   `herrajes, lo mismo eligiendo <b>Herrajes</b>. Ver el "📋 Procedimiento completo" más arriba.`
           },
           {
             titulo: "Ver dónde se usa un insumo o una pieza",
