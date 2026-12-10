@@ -2143,6 +2143,14 @@ const CONTENIDO = {
                    `y se vincula a todas juntas.`
           },
           {
+            titulo: "Buscar máquinas, repuestos y personas escribiendo",
+            texto: `Desde la versión 2026-12-10 c los selectores de <b>máquina</b>, <b>repuesto</b>, <b>técnico</b> y ` +
+                   `<b>operario</b> (registrar intervención, filtros de Intervenciones, Repuestos y Estadísticas) se ` +
+                   `buscan escribiendo cualquier dato, en cualquier orden: código, tipo, marca, modelo, N° de serie, ` +
+                   `N° interno o puesto para las máquinas (ej. "bosch sold"); código, descripción, marca, N° de parte o ` +
+                   `equivalencias para los repuestos. Con ↑ ↓ y Enter se elige sin mouse; Esc cierra la lista.`
+          },
+          {
             titulo: "Elegir todos los repuestos de una máquina de una vez",
             texto: `Pestaña Máquinas › tocá la máquina › "Repuestos que usa" › <b>☰ Elegir repuestos</b>. ` +
                    `Aparece la lista de todos los repuestos con casillas (como los consumibles en Puestos y ` +
