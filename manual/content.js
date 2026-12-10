@@ -1818,7 +1818,11 @@ const CONTENIDO = {
                    `repuestos más el costo del service externo, última intervención ` +
                    `y <b>MTBF</b> (días promedio entre correctivos); totales por mes y repuestos más ` +
                    `usados. Es la base para armar el plan de preventivos (próxima etapa, junto con la ` +
-                   `importación de la planilla histórica de reparaciones y del esquema de preventivos).`
+                   `importación de la planilla histórica de reparaciones y del esquema de preventivos). ` +
+                   `Desde 2026-12-10 b recibe <code>{meses, desde, hasta, maquina, tipoMaq, puesto, tipoInt, repuesto, falla, tecnico}</code> ` +
+                   `(sigue aceptando solo los meses) y devuelve además <b>porTipo</b>, <b>fallas</b> (cada código de FALLA por separado), ` +
+                   `<b>tecnicos</b>, <b>repuestos</b> con costo (cantidad × precio actual), <b>detalle</b> de las intervenciones filtradas ` +
+                   `(hasta 300) y <b>opciones</b> para los filtros (salen del período, sin los demás filtros).`
           },
           {
             titulo: "Pestaña Puestos y asignación",
@@ -2187,9 +2191,17 @@ const CONTENIDO = {
           },
           {
             titulo: "Estadísticas",
-            texto: `Por período (3 a 24 meses): correctivos y preventivos por máquina, horas de ` +
-                   `parada, días promedio entre fallas, costo de repuestos, intervenciones por mes ` +
-                   `y repuestos más usados. Tocando una máquina se abre su ficha.`
+            texto: `Elegí el <b>período</b> (último mes a 24 meses, o "Entre fechas…") y, si querés, ` +
+                   `filtrá por <b>máquina</b>, <b>tipo de máquina</b>, <b>puesto</b>, <b>correctivo / preventivo</b>, ` +
+                   `<b>repuesto usado</b>, <b>falla</b> o <b>técnico</b>; los filtros se combinan y arriba se ven ` +
+                   `como etiquetas (✕ saca uno; "Limpiar filtros" los saca todos). Se ven: KPIs (correctivos, ` +
+                   `preventivos, horas de parada y de trabajo, costo de repuestos + service), tablas por máquina ` +
+                   `(con MTBF), por tipo de máquina, fallas más frecuentes, repuestos usados (cantidad, en ` +
+                   `cuántas intervenciones y máquinas, costo y stock), por técnico e intervenciones por mes. ` +
+                   `<b>Tocando una fila</b> de cualquiera de esas tablas se filtra por ella (por ejemplo, tocás ` +
+                   `un repuesto y ves en qué máquinas e intervenciones se usó); ↗ al lado de la máquina abre su ` +
+                   `ficha. Con algún filtro aparece abajo la lista de <b>intervenciones del filtro</b>, que se ` +
+                   `baja en CSV (Excel).`
           },
           {
             titulo: "Máquinas en el taller, nuevas y de reserva",
