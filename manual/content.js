@@ -1772,7 +1772,7 @@ const CONTENIDO = {
             tabla: [
               ["Repuestos_Ficha", "CODIGO, MARCA, N PARTE, ESPECIFICACION, MODELO DE USO, EQUIVALENCIAS", "Datos del repuesto (N° de parte del fabricante, modelo en que se usa, otros códigos que sirven)"],
               ["Repuestos_Ficha", "PROVEEDOR HABITUAL, PROVEEDOR ALTERNATIVO, UBICACION, OBSERVACIONES", "Compra y lugar en el depósito"],
-              ["Repuestos_Vinculos", "ID, CODIGO, NIVEL, VALOR, CANTIDAD, OBSERVACION", "NIVEL = MAQUINA (código), MODELO, TIPO (ej. MAQUINA DE SOLDAR) o PROCESO (ej. MIG); se combinan"],
+              ["Repuestos_Vinculos", "ID, CODIGO, NIVEL, VALOR, CANTIDAD, OBSERVACION", "NIVEL = MAQUINA (código), MODELO, TIPO (ej. MAQUINA DE SOLDAR) o PROCESO (ej. MIG); se combinan. En lote (2026-12-10 a): mantenimientoVincularLote({nivel, valores, codigos, modo: agregar | igualar, cantidades}) escribe las altas en una sola vez; igualar (un solo destino) deja exactamente esos repuestos en ese nivel/valor"],
               ["Mant_Intervenciones", "ID (MI-00001), FECHA, CODIGO (máquina), PUESTO, TIPO, ESTADO, FALLA, ESTADO / ACTIVIDAD, DESCRIPCION, TECNICO, OT DEL OPERARIO", "CORRECTIVO / PREVENTIVO; ABIERTA / CERRADA. FALLA = '4 · Cable | 2 · Llave' y ESTADO / ACTIVIDAD en el mismo orden; DESCRIPCION = lo que informó el operador"],
               ["Mant_Intervenciones", "MINUTOS PARADA, MINUTOS TRABAJO, REPUESTOS, COSTO REPUESTOS, FECHA CIERRE, OBSERVACION, ALTA, USUARIO", "Desde 2026-11-20 en minutos (antes HORAS; se leen igual por alias). REPUESTOS = '7001 x2; 8003 x1'"],
               ["Mant_Intervenciones", "FECHA ENVIO SERVICE, N* FACTURA / REMITO, COSTO $, FECHA INGRESO", "Taller externo: con envío queda ABIERTA y la máquina en REPARACION; FECHA INGRESO la cierra (FECHA CIERRE = ingreso)"],
@@ -2135,7 +2135,22 @@ const CONTENIDO = {
                    `<b>modelo</b> (todas las Tauro PC450), a un <b>tipo de máquina</b> (todas las ` +
                    `soldadoras) o a un <b>proceso</b> (todo lo MIG, por ejemplo las piezas de las ` +
                    `torchas que son comunes). Al lado se ven las máquinas que lo usan. ✕ quita un ` +
-                   `vínculo.`
+                   `vínculo. Con "Máquina" se pueden <b>marcar varias máquinas</b> de una vez (con buscador) ` +
+                   `y se vincula a todas juntas.`
+          },
+          {
+            titulo: "Elegir todos los repuestos de una máquina de una vez",
+            texto: `Pestaña Máquinas › tocá la máquina › "Repuestos que usa" › <b>☰ Elegir repuestos</b>. ` +
+                   `Aparece la lista de todos los repuestos con casillas (como los consumibles en Puestos y ` +
+                   `asignación): marcá los que lleva esa máquina. Ayudas: <b>Buscar</b> (código, descripción, ` +
+                   `marca, N° de parte), <b>Marcar / Desmarcar los visibles</b> (lo que deja la búsqueda), ` +
+                   `<b>Pegar códigos o rangos</b> (ej. "7001, 7005-7010") y "Ver solo los marcados". ` +
+                   `En <b>Se vinculan a</b> elegís si la lista es de esta máquina sola, de todas las de su ` +
+                   `modelo, de su tipo o de su proceso. Los que ya le corresponden por otro nivel aparecen ` +
+                   `con "ya lo usa por …". Con "esta máquina", <b>Aplicar los marcados también a otras</b> ` +
+                   `suma los mismos repuestos a otras máquinas del mismo tipo (sin quitarles nada). Abajo se ` +
+                   `ve cuántos quedan marcados, cuántos se agregan y cuántos se quitan; si se quita alguno, ` +
+                   `"Guardar" pide un segundo toque para confirmar.`
           },
           {
             titulo: "Ingreso y ajuste de stock",
